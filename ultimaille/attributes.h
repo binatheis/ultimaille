@@ -2,6 +2,8 @@
 #define __ATTRIBUTES_H__
 #include <vector>
 #include <memory>
+#include <string>
+#include <utility>
 #include <cassert>
 #include "syntactic-sugar/assert.h"
 #include "pointset.h"
@@ -210,6 +212,9 @@ namespace UM {
     };
 
     struct NamedContainer {
+        NamedContainer() = default;
+        NamedContainer(std::string n, std::shared_ptr<ContainerBase> p)
+            : name(std::move(n)), ptr(std::move(p)) {}
         std::string name;
         std::shared_ptr<ContainerBase> ptr;
     };
