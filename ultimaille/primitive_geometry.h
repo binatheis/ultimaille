@@ -64,9 +64,9 @@ namespace UM {
     struct Segment3;
 
     struct Segment2 {
-        // Segment2(vec2 x,vec2 y){v[0]=x;v[1]=y;}
+        Segment2() = default;
+        Segment2(vec2 x, vec2 y) : a(x), b(y) {}
 
-        // vec2 v[2]{};
         vec2 a{}, b{};
 
         inline vec2 vector() const;
@@ -81,7 +81,8 @@ namespace UM {
     };
 
     struct Segment3 {
-        // Segment3(vec3 x,vec3 y){a=x;v[1]=y;}
+        Segment3() = default;
+        Segment3(vec3 x, vec3 y) : a(x), b(y) {}
 
         vec3 a{}, b{};
 
